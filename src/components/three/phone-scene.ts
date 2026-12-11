@@ -126,24 +126,24 @@ export async function createPhoneScene(
 
   const update = (progress: number, reduced = false) => {
     const elapsed = (performance.now() - start) / 1000;
-    const range = motion.desktopRotation;
-    const breathing = motion.breathing;
-    const turn = Math.pow(1 - progress, motion.turnCurve) * range;
-    model.group.rotation.y = reduced
-      ? turn
-      : turn + Math.sin(elapsed * 0.55) * breathing;
-    model.group.rotation.x = 0.05 - Math.sin(progress * Math.PI) * 0.06;
-    model.group.rotation.z = reduced
-      ? 0
-      : Math.sin(progress * Math.PI) * motion.roll;
-    model.group.position.y = reduced
-      ? 0.05
-      : 0.05 + Math.sin(elapsed * 0.8) * 0.018;
+    if (reduced) {
+      model.group.rotation.set(0.05, 0, 0);
+      model.group.position.y = 0.05;
+    } else {
+      const turn =
+        Math.pow(1 - progress, motion.turnCurve) * motion.desktopRotation;
+      model.group.rotation.y = turn + Math.sin(elapsed * 0.55) * motion.breathing;
+      model.group.rotation.x = 0.05 - Math.sin(progress * Math.PI) * 0.06;
+      model.group.rotation.z = Math.sin(progress * Math.PI) * motion.roll;
+      model.group.position.y = 0.05 + Math.sin(elapsed * 0.8) * 0.018;
+    }
     model.screens.forEach((screen) => {
       const target =
         screen.userData.targetOpacity ??
         (screen.material.opacity > 0.5 ? 1 : 0);
-      screen.material.opacity += (target - screen.material.opacity) * 0.2;
+      screen.material.opacity = reduced
+        ? target
+        : screen.material.opacity + (target - screen.material.opacity) * 0.2;
     });
     const cycle = (elapsed % 10) / 10;
     const sweep = Math.min(1, cycle / 0.14);

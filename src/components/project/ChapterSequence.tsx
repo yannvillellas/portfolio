@@ -52,13 +52,14 @@ export default function ChapterSequence({
     const element = ref.current;
     if (!element) return;
     const next = target;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     window.scrollTo({
       top:
         next < chapters.length
           ? chapterTarget(element, next, chapters.length)
           : sequenceEnd(element),
-      behavior: "smooth",
+      behavior: calm ? "auto" : "smooth",
     });
   };
 

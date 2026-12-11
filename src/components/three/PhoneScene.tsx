@@ -88,7 +88,11 @@ export default function PhoneScene({
     let intersectionObserver: IntersectionObserver | null = null;
     let themeObserver: MutationObserver | null = null;
 
-    window.addEventListener("scroll", wake, { passive: true });
+    const onScroll = () => {
+      if (!calm.matches) wake();
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("visibilitychange", onVisibility);
     createPhoneScene(
       canvas,
@@ -127,7 +131,7 @@ export default function PhoneScene({
     return () => {
       disposed = true;
       stop();
-      window.removeEventListener("scroll", wake);
+      window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", onVisibility);
       resizeObserver?.disconnect();
       intersectionObserver?.disconnect();
