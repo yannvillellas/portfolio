@@ -36,6 +36,28 @@
   --color-signal: #5eead4;
 }
 
+@media (prefers-contrast: more) {
+  :root {
+    --color-mut: color-mix(in oklab, var(--color-ink) 77%, var(--color-paper));
+    --color-chrome: color-mix(
+      in oklab,
+      var(--color-ink) 84%,
+      var(--color-paper)
+    );
+    --color-control: color-mix(
+      in oklab,
+      var(--color-ink) 72%,
+      var(--color-paper)
+    );
+    --color-line: color-mix(in oklab, var(--color-ink) 48%, var(--color-paper));
+    --color-mut-on-panel: color-mix(
+      in oklab,
+      var(--color-ink) 79%,
+      var(--color-paper)
+    );
+  }
+}
+
 :root {
   --tabbar-clearance: calc(env(safe-area-inset-bottom, 0px) + 4.5rem);
 }
