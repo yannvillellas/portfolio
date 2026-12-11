@@ -20,10 +20,10 @@ export default function ProjectMetaLine({
         </span>
       ))}
       {project.status === "in-progress" && (
-        <span className="inline-flex items-center gap-1.5 text-accent">
+        <span className="inline-flex items-center gap-1.5 text-signal">
           <span
             aria-hidden="true"
-            className="h-1.5 w-1.5 rounded-full bg-accent"
+            className="h-1.5 w-1.5 rounded-full bg-signal"
           />
           {statusLabel}
         </span>

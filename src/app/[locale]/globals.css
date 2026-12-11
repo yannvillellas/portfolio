@@ -15,7 +15,7 @@
   --color-chrome: #585853;
   --color-control: #8c8c88;
   --color-mut-on-panel: #686862;
-  --color-accent-on-panel: #6746f2;
+  --color-signal: #115e59;
 }
 
 [data-theme="light"] {
@@ -33,7 +33,29 @@
   --color-chrome: #b1b1ae;
   --color-control: #61615f;
   --color-mut-on-panel: #8d8d88;
-  --color-accent-on-panel: #c8f751;
+  --color-signal: #5eead4;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-mut: color-mix(in oklab, var(--color-ink) 77%, var(--color-paper));
+    --color-chrome: color-mix(
+      in oklab,
+      var(--color-ink) 84%,
+      var(--color-paper)
+    );
+    --color-control: color-mix(
+      in oklab,
+      var(--color-ink) 72%,
+      var(--color-paper)
+    );
+    --color-line: color-mix(in oklab, var(--color-ink) 48%, var(--color-paper));
+    --color-mut-on-panel: color-mix(
+      in oklab,
+      var(--color-ink) 79%,
+      var(--color-paper)
+    );
+  }
 }
 
 :root {
