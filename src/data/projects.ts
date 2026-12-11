@@ -53,8 +53,8 @@ const meta: Record<string, ProjectMeta> = {
   "endurance-lab": { featured: true, year: 2025 },
   "car-rental-platform": { featured: true, year: 2025 },
   "kiruna-explorer": { year: 2024 },
-  "mfieldtrip": { year: 2024 },
-  "portfolio": { year: 2026 },
+  mfieldtrip: { year: 2024 },
+  portfolio: { year: 2026 },
 };
 
 const demos: Record<Locale, Record<string, Demo>> = {

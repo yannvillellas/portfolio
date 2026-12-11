@@ -132,7 +132,8 @@ export async function createPhoneScene(
     } else {
       const turn =
         Math.pow(1 - progress, motion.turnCurve) * motion.desktopRotation;
-      model.group.rotation.y = turn + Math.sin(elapsed * 0.55) * motion.breathing;
+      model.group.rotation.y =
+        turn + Math.sin(elapsed * 0.55) * motion.breathing;
       model.group.rotation.x = 0.05 - Math.sin(progress * Math.PI) * 0.06;
       model.group.rotation.z = Math.sin(progress * Math.PI) * motion.roll;
       model.group.position.y = 0.05 + Math.sin(elapsed * 0.8) * 0.018;
