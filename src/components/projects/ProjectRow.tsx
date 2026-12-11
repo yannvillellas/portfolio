@@ -20,7 +20,6 @@ export default function ProjectRow({
   return (
     <Link
       href={`/projects/${project.id}`}
-      aria-label={project.title}
       className="group flex items-center gap-6 border-b border-line py-5 transition-transform duration-250 last:border-b-0 last:pb-0 hover:translate-x-2"
     >
       <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -43,7 +42,7 @@ export default function ProjectRow({
         {screenshot && (
           <Image
             src={screenshot.src}
-            alt={screenshot.caption ?? project.title}
+            alt=""
             fill
             sizes="132px"
             className="object-cover object-top transition-transform duration-500 group-hover:scale-104"
