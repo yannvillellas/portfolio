@@ -44,17 +44,17 @@ export interface Project extends ProjectMeta {
 type Locale = "en" | "fr";
 
 const meta: Record<string, ProjectMeta> = {
-  "mpp-autopilot": { featured: true, year: 2026, status: "in-progress" },
+  "mpp-autopilot": { featured: true, year: 2026 },
   "open-endurance-coach": {
     featured: true,
     year: 2026,
     status: "in-progress",
   },
   "endurance-lab": { featured: true, year: 2025 },
-  "car-rental-platform": { featured: true, year: 2024 },
+  "car-rental-platform": { featured: true, year: 2025 },
   "kiruna-explorer": { year: 2024 },
-  mfieldtrip: { year: 2024 },
-  portfolio: { year: 2026 },
+  "mfieldtrip": { year: 2024 },
+  "portfolio": { year: 2026 },
 };
 
 const demos: Record<Locale, Record<string, Demo>> = {
@@ -401,6 +401,40 @@ const demos: Record<Locale, Record<string, Demo>> = {
 const data: Record<Locale, Project[]> = {
   en: [
     {
+      id: "open-endurance-coach",
+      title: "Open Endurance Coach",
+      summary:
+        "A coach that proposes sessions and writes only after an explicit yes.",
+      description:
+        "Self-hosted LLM coaching system that turns training telemetry into validated workout adjustments, gated by explicit athlete approval. Built with Python, SQLite, Pydantic, and Typer.",
+      tags: ["Python", "SQLite"],
+      repoUrl: "https://github.com/yannvillellas/open-endurance-coach",
+      detail: [
+        "Open Endurance Coach reads an athlete's training from Intervals.icu and reviews the work actually done against Joe Friel's periodisation, Coggan-style power analysis and current fatigue. What comes out is a proposed calendar change with its evidence and open questions, and nothing is written until the athlete replies with a literal yes.",
+        "The model behind it is interchangeable. There is no provider key to hold before the first run, and the pipeline validates every answer against a strict JSON schema before a write is attempted, retrying then rejecting invalid output. Calendar changes are resolved by name and date, read back after every write and skipped when unchanged, so the same proposal applied twice changes nothing. The suite holds more than 1,000 tests behind a 95 per cent coverage gate, which is what makes the guarantee hold between releases. A personal pilot of more than 30 sessions produced no unapproved write. A guard keeps every mutation inside its own family, so a session change never lands on a race and a race can be created or moved without touching the plan. The same engine runs as a one-shot CLI with a dry-run for automation.",
+      ],
+      screenshots: [
+        {
+          src: "/images/projects/open-endurance-coach/1.png",
+          caption: "Terminal chat with the coach",
+        },
+      ],
+      chapters: [
+        {
+          title: "A proposal, not a write.",
+          body: "Every calendar change stays a draft until the athlete answers with a literal yes.",
+        },
+        {
+          title: "Any model, one already free.",
+          body: "No provider is imposed. The coach starts on OVHcloud's anonymous free tier and moves elsewhere on request.",
+        },
+        {
+          title: "Separate write families.",
+          body: "A session change cannot reach a race, and the reverse holds. Races are created and moved inside their own family.",
+        },
+      ],
+    },
+    {
       id: "mpp-autopilot",
       title: "MPP Autopilot",
       summary:
@@ -433,40 +467,6 @@ const data: Record<Locale, Project[]> = {
       detail: [
         "Mon Petit Prono asks for one exact score per Ligue 1 fixture, 9 per gameweek, and the market already knows which score is most likely. The service aggregates odds from The Odds API into a probability for each score, takes the outcome the market favours, then its most probable score.",
         "That rule was not chosen by intuition. 3 betting rules were replayed against 79 matches of the current season on MPP's points scale, and betting the favourite returned 36.3 points per match against 31.1 for maximizing expected value and 25.0 for the longest odds. When a fixture has no usable price, Elo ratings computed from Football-Data results since 2020/21 take over. The service runs in Rust and only publishes with WRITE=true, 4 triggers per match, with atomic state, a season ledger and 219 tests.",
-      ],
-    },
-    {
-      id: "open-endurance-coach",
-      title: "Open Endurance Coach",
-      summary:
-        "A coach that proposes sessions and writes only after an explicit yes.",
-      description:
-        "Self-hosted LLM coaching system that turns training telemetry into validated workout adjustments, gated by explicit athlete approval. Built with Python, SQLite, Pydantic, and Typer.",
-      tags: ["Python", "SQLite"],
-      repoUrl: "https://github.com/yannvillellas/open-endurance-coach",
-      detail: [
-        "Open Endurance Coach reads an athlete's training from Intervals.icu and reviews the work actually done against Joe Friel's periodisation, Coggan-style power analysis and current fatigue. What comes out is a proposed calendar change with its evidence and open questions, and nothing is written until the athlete replies with a literal yes.",
-        "The model behind it is interchangeable. There is no provider key to hold before the first run, and the pipeline validates every answer against a strict JSON schema before a write is attempted, retrying then rejecting invalid output. Calendar changes are resolved by name and date, read back after every write and skipped when unchanged, so the same proposal applied twice changes nothing. The suite holds more than 1,000 tests behind a 95 per cent coverage gate, which is what makes the guarantee hold between releases. A personal pilot of more than 30 sessions produced no unapproved write. A guard keeps every mutation inside its own family, so a session change never lands on a race and a race can be created or moved without touching the plan. The same engine runs as a one-shot CLI with a dry-run for automation.",
-      ],
-      screenshots: [
-        {
-          src: "/images/projects/open-endurance-coach/1.png",
-          caption: "Terminal chat with the coach",
-        },
-      ],
-      chapters: [
-        {
-          title: "A proposal, not a write.",
-          body: "Every calendar change stays a draft until the athlete answers with a literal yes.",
-        },
-        {
-          title: "Any model, one already free.",
-          body: "No provider is imposed. The coach starts on OVHcloud's anonymous free tier and moves elsewhere on request.",
-        },
-        {
-          title: "Separate write families.",
-          body: "A session change cannot reach a race, and the reverse holds. Races are created and moved inside their own family.",
-        },
       ],
     },
     {
@@ -578,49 +578,6 @@ const data: Record<Locale, Project[]> = {
       ],
     },
     {
-      id: "mfieldtrip",
-      title: "mFieldTrip",
-      summary: "A university's field trips, guided by GPS on site.",
-      description:
-        "Cross-platform mobile app that turns geography field trips into self-guided GIS excursions, guided by GPS on site.",
-      tags: ["Flutter", "Firebase"],
-      detail: [
-        "Athabasca University teaches 40,000 students at a distance, and a field trip is the one thing a distance course cannot ship. mFieldTrip sends the student out with the guide in the phone. The map follows their position on site, the nearest stop comes first, and each stop carries its own media and credits.",
-        "The app is a single Flutter codebase running on Android, iOS and the web. Firebase handles authentication, storage and App Check, with 3 roles from amateur to professor and an admin path for moderation. A new trip is published by importing a QGIS to Web archive and a CSV of points of interest, and students sort what they see by proximity.",
-      ],
-      screenshots: [
-        {
-          src: "/images/projects/mfieldtrip/1.webp",
-          caption: "Interactive map of all field trips",
-          orientation: "portrait",
-        },
-        {
-          src: "/images/projects/mfieldtrip/2.webp",
-          caption: "Field trip details",
-          orientation: "portrait",
-        },
-        {
-          src: "/images/projects/mfieldtrip/3.webp",
-          caption: "Embedded QGIS web map",
-          orientation: "portrait",
-        },
-      ],
-      chapters: [
-        {
-          title: "Every field trip on one map.",
-          body: "40,000 distance students follow their university's field trips on a map, guided by GPS, with no paper handout.",
-        },
-        {
-          title: "A trip, its places, its media.",
-          body: "Each trip opens on its own points, sorted by proximity so the nearest stop comes first.",
-        },
-        {
-          title: "A QGIS map, dropped in.",
-          body: "A QGIS to Web archive and a CSV of points of interest are enough to publish a new trip.",
-        },
-      ],
-    },
-    {
       id: "kiruna-explorer",
       title: "Kiruna Explorer",
       summary: "A map of the documents behind Kiruna's relocation.",
@@ -685,6 +642,49 @@ const data: Record<Locale, Project[]> = {
       ],
     },
     {
+      id: "mfieldtrip",
+      title: "mFieldTrip",
+      summary: "A university's field trips, guided by GPS on site.",
+      description:
+        "Cross-platform mobile app that turns geography field trips into self-guided GIS excursions, guided by GPS on site.",
+      tags: ["Flutter", "Firebase"],
+      detail: [
+        "Athabasca University teaches 40,000 students at a distance, and a field trip is the one thing a distance course cannot ship. mFieldTrip sends the student out with the guide in the phone. The map follows their position on site, the nearest stop comes first, and each stop carries its own media and credits.",
+        "The app is a single Flutter codebase running on Android, iOS and the web. Firebase handles authentication, storage and App Check, with 3 roles from amateur to professor and an admin path for moderation. A new trip is published by importing a QGIS to Web archive and a CSV of points of interest, and students sort what they see by proximity.",
+      ],
+      screenshots: [
+        {
+          src: "/images/projects/mfieldtrip/1.webp",
+          caption: "Interactive map of all field trips",
+          orientation: "portrait",
+        },
+        {
+          src: "/images/projects/mfieldtrip/2.webp",
+          caption: "Field trip details",
+          orientation: "portrait",
+        },
+        {
+          src: "/images/projects/mfieldtrip/3.webp",
+          caption: "Embedded QGIS web map",
+          orientation: "portrait",
+        },
+      ],
+      chapters: [
+        {
+          title: "Every field trip on one map.",
+          body: "40,000 distance students follow their university's field trips on a map, guided by GPS, with no paper handout.",
+        },
+        {
+          title: "A trip, its places, its media.",
+          body: "Each trip opens on its own points, sorted by proximity so the nearest stop comes first.",
+        },
+        {
+          title: "A QGIS map, dropped in.",
+          body: "A QGIS to Web archive and a CSV of points of interest are enough to publish a new trip.",
+        },
+      ],
+    },
+    {
       id: "portfolio",
       title: "This Portfolio",
       summary: "This site, built with Next.js and Tailwind.",
@@ -723,6 +723,40 @@ const data: Record<Locale, Project[]> = {
   ],
   fr: [
     {
+      id: "open-endurance-coach",
+      title: "Open Endurance Coach",
+      summary:
+        "Un coach qui propose des s\u00e9ances, et n\u2019\u00e9crit qu\u2019apr\u00e8s un oui explicite.",
+      description:
+        "Syst\u00e8me de coaching LLM auto-h\u00e9berg\u00e9 qui transforme la t\u00e9l\u00e9m\u00e9trie d\u2019entra\u00eenement en ajustements valid\u00e9s, sous r\u00e9serve d\u2019une approbation explicite de l\u2019athl\u00e8te. D\u00e9velopp\u00e9 avec Python, SQLite, Pydantic et Typer.",
+      tags: ["Python", "SQLite"],
+      repoUrl: "https://github.com/yannvillellas/open-endurance-coach",
+      detail: [
+        "Open Endurance Coach lit l'entra\u00eenement d'un athl\u00e8te depuis Intervals.icu et confronte le travail r\u00e9ellement accompli \u00e0 la p\u00e9riodisation de Joe Friel, \u00e0 l'analyse de puissance de Coggan et \u00e0 l'\u00e9tat de fatigue du moment. Ce qui en sort est une modification de calendrier propos\u00e9e avec ses preuves et ses questions ouvertes, et rien n'est \u00e9crit tant que l'athl\u00e8te n'a pas r\u00e9pondu oui.",
+        "Le mod\u00e8le qui parle derri\u00e8re est interchangeable. Aucune cl\u00e9 de fournisseur LLM n'est \u00e0 d\u00e9tenir avant le premier lancement, et le pipeline valide chaque r\u00e9ponse contre un sch\u00e9ma JSON strict avant toute tentative d'\u00e9criture, avec r\u00e9essai puis rejet des sorties invalides. Les modifications sont r\u00e9solues par nom et par date, relues apr\u00e8s chaque \u00e9criture et ignor\u00e9es quand rien ne change. Une garde maintient chaque mutation dans sa famille, donc une s\u00e9ance ne se change jamais en course et une course se cr\u00e9e sans toucher au plan. La suite compte plus de 1 000 tests derri\u00e8re un seuil de couverture de 95\u00a0%, ce qui tient la garantie d'une version \u00e0 l'autre. Un pilote personnel de plus de 30 s\u00e9ances n'a produit aucune \u00e9criture non approuv\u00e9e. Le m\u00eame moteur tourne en CLI one-shot avec un dry-run pour l'automatisation.",
+      ],
+      screenshots: [
+        {
+          src: "/images/projects/open-endurance-coach/1.png",
+          caption: "Chat en terminal avec le coach",
+        },
+      ],
+      chapters: [
+        {
+          title: "Une proposition, pas une \u00e9criture.",
+          body: "Chaque changement de calendrier reste un brouillon tant que l'athl\u00e8te n'a pas r\u00e9pondu oui.",
+        },
+        {
+          title: "N'importe quel mod\u00e8le, un d\u00e9j\u00e0 gratuit.",
+          body: "Aucun fournisseur n'est impos\u00e9. Le coach d\u00e9marre sur le palier gratuit anonyme d'OVHcloud et change de mod\u00e8le sur demande.",
+        },
+        {
+          title: "Familles d'\u00e9criture s\u00e9par\u00e9es.",
+          body: "Une modification de s\u00e9ance ne peut pas toucher une course, et l'inverse non plus. Les courses se cr\u00e9ent et se d\u00e9placent dans leur propre famille.",
+        },
+      ],
+    },
+    {
       id: "mpp-autopilot",
       title: "MPP Autopilot",
       summary:
@@ -756,40 +790,6 @@ const data: Record<Locale, Project[]> = {
       detail: [
         "Mon Petit Prono demande un score exact par rencontre de Ligue 1, soit 9 par journée, et le marché sait déjà quel score est le plus probable. Le service agrège les cotes de The Odds API en une probabilité par score, retient l'issue favorite, puis son score le plus probable.",
         "Cette règle ne vient pas d'une intuition. 3 règles de pari ont été rejouées sur 79 matchs de la saison en cours sur le barème de points MPP, et parier le favori rend 36,3 points par match contre 31,1 pour la maximisation de l'espérance et 25,0 pour la cote la plus haute. Sans cote exploitable, un Elo calculé sur les résultats Football-Data depuis 2020/21 prend le relais. Le service tourne en Rust et ne publie qu'avec WRITE=true, 4 déclencheurs par match, avec un état atomique, un registre de saison et 219 tests.",
-      ],
-    },
-    {
-      id: "open-endurance-coach",
-      title: "Open Endurance Coach",
-      summary:
-        "Un coach qui propose des s\u00e9ances, et n\u2019\u00e9crit qu\u2019apr\u00e8s un oui explicite.",
-      description:
-        "Syst\u00e8me de coaching LLM auto-h\u00e9berg\u00e9 qui transforme la t\u00e9l\u00e9m\u00e9trie d\u2019entra\u00eenement en ajustements valid\u00e9s, sous r\u00e9serve d\u2019une approbation explicite de l\u2019athl\u00e8te. D\u00e9velopp\u00e9 avec Python, SQLite, Pydantic et Typer.",
-      tags: ["Python", "SQLite"],
-      repoUrl: "https://github.com/yannvillellas/open-endurance-coach",
-      detail: [
-        "Open Endurance Coach lit l'entra\u00eenement d'un athl\u00e8te depuis Intervals.icu et confronte le travail r\u00e9ellement accompli \u00e0 la p\u00e9riodisation de Joe Friel, \u00e0 l'analyse de puissance de Coggan et \u00e0 l'\u00e9tat de fatigue du moment. Ce qui en sort est une modification de calendrier propos\u00e9e avec ses preuves et ses questions ouvertes, et rien n'est \u00e9crit tant que l'athl\u00e8te n'a pas r\u00e9pondu oui.",
-        "Le mod\u00e8le qui parle derri\u00e8re est interchangeable. Aucune cl\u00e9 de fournisseur LLM n'est \u00e0 d\u00e9tenir avant le premier lancement, et le pipeline valide chaque r\u00e9ponse contre un sch\u00e9ma JSON strict avant toute tentative d'\u00e9criture, avec r\u00e9essai puis rejet des sorties invalides. Les modifications sont r\u00e9solues par nom et par date, relues apr\u00e8s chaque \u00e9criture et ignor\u00e9es quand rien ne change. Une garde maintient chaque mutation dans sa famille, donc une s\u00e9ance ne se change jamais en course et une course se cr\u00e9e sans toucher au plan. La suite compte plus de 1 000 tests derri\u00e8re un seuil de couverture de 95\u00a0%, ce qui tient la garantie d'une version \u00e0 l'autre. Un pilote personnel de plus de 30 s\u00e9ances n'a produit aucune \u00e9criture non approuv\u00e9e. Le m\u00eame moteur tourne en CLI one-shot avec un dry-run pour l'automatisation.",
-      ],
-      screenshots: [
-        {
-          src: "/images/projects/open-endurance-coach/1.png",
-          caption: "Chat en terminal avec le coach",
-        },
-      ],
-      chapters: [
-        {
-          title: "Une proposition, pas une \u00e9criture.",
-          body: "Chaque changement de calendrier reste un brouillon tant que l'athl\u00e8te n'a pas r\u00e9pondu oui.",
-        },
-        {
-          title: "N'importe quel mod\u00e8le, un d\u00e9j\u00e0 gratuit.",
-          body: "Aucun fournisseur n'est impos\u00e9. Le coach d\u00e9marre sur le palier gratuit anonyme d'OVHcloud et change de mod\u00e8le sur demande.",
-        },
-        {
-          title: "Familles d'\u00e9criture s\u00e9par\u00e9es.",
-          body: "Une modification de s\u00e9ance ne peut pas toucher une course, et l'inverse non plus. Les courses se cr\u00e9ent et se d\u00e9placent dans leur propre famille.",
-        },
       ],
     },
     {
@@ -903,50 +903,6 @@ const data: Record<Locale, Project[]> = {
       ],
     },
     {
-      id: "mfieldtrip",
-      title: "mFieldTrip",
-      summary:
-        "Les excursions de terrain d'une universit\u00e9, guid\u00e9es par GPS sur place.",
-      description:
-        "Application mobile multiplateforme qui transforme les excursions de g\u00e9ographie en sorties autonomes guid\u00e9es par GPS sur le terrain.",
-      tags: ["Flutter", "Firebase"],
-      detail: [
-        "L'Universit\u00e9 Athabasca enseigne \u00e0 40\u202f000 \u00e9tudiants \u00e0 distance, et l'excursion sur le terrain est la seule chose qu'un cours \u00e0 distance ne peut pas livrer. mFieldTrip envoie l'\u00e9tudiant sur place avec le guide dans le t\u00e9l\u00e9phone. La carte suit sa position sur le site, l'arr\u00eat le plus proche arrive en premier, et chaque arr\u00eat porte ses m\u00e9dias et ses cr\u00e9dits.",
-        "L'application tient dans une seule base Flutter qui tourne sur Android, iOS et le web. Firebase porte l'authentification, le stockage et App Check, avec 3 r\u00f4les de l'amateur au professeur et un acc\u00e8s admin pour la mod\u00e9ration. Une nouvelle excursion se publie en important une archive QGIS to Web et un CSV de points d'int\u00e9r\u00eat, et les \u00e9tudiants trient ce qu'ils voient par proximit\u00e9.",
-      ],
-      screenshots: [
-        {
-          src: "/images/projects/mfieldtrip/1.webp",
-          caption: "Carte interactive de toutes les excursions",
-          orientation: "portrait",
-        },
-        {
-          src: "/images/projects/mfieldtrip/2.webp",
-          caption: "D\u00e9tails d\u2019une excursion",
-          orientation: "portrait",
-        },
-        {
-          src: "/images/projects/mfieldtrip/3.webp",
-          caption: "Carte web QGIS int\u00e9gr\u00e9e",
-          orientation: "portrait",
-        },
-      ],
-      chapters: [
-        {
-          title: "Toutes les excursions sur une carte.",
-          body: "40 000 \u00e9tudiants \u00e0 distance suivent les excursions de leur universit\u00e9 sur une carte, guid\u00e9s par GPS, sans document papier.",
-        },
-        {
-          title: "Une excursion, ses lieux, ses m\u00e9dias.",
-          body: "Chaque sortie s'ouvre sur ses points d'int\u00e9r\u00eat, tri\u00e9s par proximit\u00e9 pour que l'arr\u00eat le plus proche arrive en t\u00eate.",
-        },
-        {
-          title: "Une carte QGIS, d\u00e9pos\u00e9e telle quelle.",
-          body: "Une archive QGIS to Web et un CSV de points d'int\u00e9r\u00eat suffisent \u00e0 publier une nouvelle excursion.",
-        },
-      ],
-    },
-    {
       id: "kiruna-explorer",
       title: "Kiruna Explorer",
       summary: "Une carte des documents de la relocalisation de Kiruna.",
@@ -1007,6 +963,50 @@ const data: Record<Locale, Project[]> = {
         {
           title: "Le document, pas sa vignette.",
           body: "Une fiche ouvre le document entier avec son type, ses zones et ses liens vers les autres fiches.",
+        },
+      ],
+    },
+    {
+      id: "mfieldtrip",
+      title: "mFieldTrip",
+      summary:
+        "Les excursions de terrain d'une universit\u00e9, guid\u00e9es par GPS sur place.",
+      description:
+        "Application mobile multiplateforme qui transforme les excursions de g\u00e9ographie en sorties autonomes guid\u00e9es par GPS sur le terrain.",
+      tags: ["Flutter", "Firebase"],
+      detail: [
+        "L'Universit\u00e9 Athabasca enseigne \u00e0 40\u202f000 \u00e9tudiants \u00e0 distance, et l'excursion sur le terrain est la seule chose qu'un cours \u00e0 distance ne peut pas livrer. mFieldTrip envoie l'\u00e9tudiant sur place avec le guide dans le t\u00e9l\u00e9phone. La carte suit sa position sur le site, l'arr\u00eat le plus proche arrive en premier, et chaque arr\u00eat porte ses m\u00e9dias et ses cr\u00e9dits.",
+        "L'application tient dans une seule base Flutter qui tourne sur Android, iOS et le web. Firebase porte l'authentification, le stockage et App Check, avec 3 r\u00f4les de l'amateur au professeur et un acc\u00e8s admin pour la mod\u00e9ration. Une nouvelle excursion se publie en important une archive QGIS to Web et un CSV de points d'int\u00e9r\u00eat, et les \u00e9tudiants trient ce qu'ils voient par proximit\u00e9.",
+      ],
+      screenshots: [
+        {
+          src: "/images/projects/mfieldtrip/1.webp",
+          caption: "Carte interactive de toutes les excursions",
+          orientation: "portrait",
+        },
+        {
+          src: "/images/projects/mfieldtrip/2.webp",
+          caption: "D\u00e9tails d\u2019une excursion",
+          orientation: "portrait",
+        },
+        {
+          src: "/images/projects/mfieldtrip/3.webp",
+          caption: "Carte web QGIS int\u00e9gr\u00e9e",
+          orientation: "portrait",
+        },
+      ],
+      chapters: [
+        {
+          title: "Toutes les excursions sur une carte.",
+          body: "40 000 \u00e9tudiants \u00e0 distance suivent les excursions de leur universit\u00e9 sur une carte, guid\u00e9s par GPS, sans document papier.",
+        },
+        {
+          title: "Une excursion, ses lieux, ses m\u00e9dias.",
+          body: "Chaque sortie s'ouvre sur ses points d'int\u00e9r\u00eat, tri\u00e9s par proximit\u00e9 pour que l'arr\u00eat le plus proche arrive en t\u00eate.",
+        },
+        {
+          title: "Une carte QGIS, d\u00e9pos\u00e9e telle quelle.",
+          body: "Une archive QGIS to Web et un CSV de points d'int\u00e9r\u00eat suffisent \u00e0 publier une nouvelle excursion.",
         },
       ],
     },
