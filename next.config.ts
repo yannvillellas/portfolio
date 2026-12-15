@@ -6,13 +6,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: "/projects/microservices-car-rental",
-        destination: "/projects/car-rental-platform",
-        permanent: true,
-      },
-      {
-        source: "/:locale/projects/microservices-car-rental",
-        destination: "/:locale/projects/car-rental-platform",
+        source: "/index.html",
+        destination: "/",
         permanent: true,
       },
     ];
