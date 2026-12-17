@@ -7,9 +7,9 @@ export default async function Hero() {
   const t = await getTranslations("HomePage");
 
   return (
-    <section className="pt-14">
-      <Container>
-        <div className="flex max-w-2xl flex-col gap-4">
+    <section className="relative flex min-h-svh flex-col pt-32 md:pt-40 lg:pt-52">
+      <Container className="relative">
+        <div data-hero-copy className="flex max-w-2xl flex-col gap-4">
           <Heading level="h1" variant="hero">
             {t("title")}
           </Heading>
