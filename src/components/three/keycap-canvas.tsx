@@ -32,7 +32,7 @@ const X_AXIS = new THREE.Vector3(1, 0, 0);
 const Y_AXIS = new THREE.Vector3(0, 1, 0);
 
 const ZONE_SELECTORS = ["[data-hero-copy]", "header a"];
-const ZONE_PAD = 0.12; // world units of breathing room around a zone
+const ZONE_PAD = 0.35; // world units of breathing room around a zone
 const ZONE_PUSH = 11; // strength of the nudge, kept barely visible
 const FALL_TIME_MIN = 0.05; // shortest fall, seconds
 const FALL_TIME_MAX = 3; // longest fall, seconds
