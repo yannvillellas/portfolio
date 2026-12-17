@@ -12,6 +12,7 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+import HeroKeycaps from "@/components/home/HeroKeycaps";
 import Footer from "@/components/layout/Footer";
 import Navigation from "@/components/layout/Navigation";
 import { InlineScript } from "@/components/InlineScript";
@@ -67,6 +68,7 @@ export default async function LocaleLayout({
           >
             {skipLabel}
           </a>
+          <HeroKeycaps />
           <Navigation />
           <main id="main" tabIndex={-1} className="flex-1">
             {children}
