@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../../";
 @import "../../styles/navigation.css";
+@import "../../styles/entrance.css";
 
 @theme {
   --color-paper: #f6f6f7;
