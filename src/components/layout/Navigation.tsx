@@ -63,7 +63,9 @@ export default function Navigation() {
 
   return (
     <>
-      <header className={scrolled ? "site-header is-scrolled" : "site-header"}>
+      <header
+        className={`${scrolled ? "site-header is-scrolled" : "site-header"} entrance-fade entrance-nav`}
+      >
         <Container className="flex h-14 items-center justify-between sm:h-16">
           {showBack ? <BackLink label={t("back")} /> : <Wordmark />}
           <nav

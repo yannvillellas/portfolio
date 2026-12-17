@@ -1,0 +1,60 @@
+@layer components {
+  .entrance {
+    animation: entrance-rise var(--entrance-duration)
+      cubic-bezier(0.33, 1, 0.68, 1) var(--entrance-delay) both;
+  }
+
+  .entrance-fade {
+    animation: entrance-fade var(--entrance-duration)
+      cubic-bezier(0.33, 1, 0.68, 1) var(--entrance-delay) both;
+  }
+
+  .entrance-nav {
+    --entrance-delay: 0ms;
+    --entrance-duration: 300ms;
+  }
+
+  .entrance-title {
+    --entrance-delay: 120ms;
+    --entrance-duration: 500ms;
+  }
+
+  .entrance-subtitle {
+    --entrance-delay: 240ms;
+    --entrance-duration: 500ms;
+  }
+
+  .entrance-decors {
+    --entrance-delay: 380ms;
+    --entrance-duration: 700ms;
+  }
+
+  @keyframes entrance-rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes entrance-fade {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .entrance,
+    .entrance-fade {
+      animation: none;
+    }
+  }
+}
