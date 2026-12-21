@@ -12,7 +12,10 @@
   "HomePage": {
     "role": "Ingénieur logiciel",
     "title": "Ingénieur logiciel.",
-    "heroSubtitle": "Je conçois le web et le mobile, j'écris le backend, et je l'exploite en production.",
+    "heroSubtitle": "Je construis des logiciels de bout en bout, de l'interface aux systèmes derrière.",
+    "heroResumeCta": "Voir le CV",
+    "heroResumeHref": "/cv.pdf",
+    "heroContactCta": "Me contacter",
     "projectsTitle": "Projets",
     "inProgress": "en cours",
     "pathTitle": "Parcours",
