@@ -12,7 +12,10 @@
   "HomePage": {
     "role": "Software Engineer",
     "title": "Software engineer.",
-    "heroSubtitle": "I build web and mobile, write the backend, and run it all in production.",
+    "heroSubtitle": "I build software end to end, from the interface to the systems it runs on.",
+    "heroResumeCta": "View resume",
+    "heroResumeHref": "/resume.pdf",
+    "heroContactCta": "Get in touch",
     "projectsTitle": "Projects",
     "inProgress": "in progress",
     "pathTitle": "Background",

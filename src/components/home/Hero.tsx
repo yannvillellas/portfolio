@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import Container from "@/components/layout/Container";
+import ButtonLink from "@/components/ui/ButtonLink";
 import Heading from "@/components/ui/Heading";
 import Prose from "@/components/ui/Prose";
 
@@ -20,6 +21,14 @@ export default async function Hero() {
           <Prose className="entrance entrance-subtitle">
             <p>{t("heroSubtitle")}</p>
           </Prose>
+          <div className="entrance entrance-actions flex flex-wrap gap-2 pt-2">
+            <ButtonLink href={t("heroResumeHref")} newTab>
+              {t("heroResumeCta")}
+            </ButtonLink>
+            <ButtonLink href="/contact" variant="ghost">
+              {t("heroContactCta")}
+            </ButtonLink>
+          </div>
         </div>
       </Container>
     </section>
