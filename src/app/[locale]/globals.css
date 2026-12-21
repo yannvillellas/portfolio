@@ -17,7 +17,7 @@
   --color-chrome: #565247;
   --color-control: #8a8478;
   --color-mut-on-panel: #625d53;
-  --color-signal: #115e59;
+  --color-signal: #335d3c;
 }
 
 [data-theme="light"] {
@@ -36,7 +36,7 @@
   --color-chrome: #b5b1a8;
   --color-control: #6e6a62;
   --color-mut-on-panel: #9a968e;
-  --color-signal: #5eead4;
+  --color-signal: #8ab091;
 }
 
 @media (prefers-contrast: more) {
