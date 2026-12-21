@@ -15,17 +15,23 @@
   }
 
   .entrance-title {
-    --entrance-delay: 120ms;
-    --entrance-duration: 500ms;
+    --entrance-delay: 100ms;
+    --entrance-duration: 450ms;
   }
 
   .entrance-subtitle {
-    --entrance-delay: 240ms;
-    --entrance-duration: 500ms;
+    --entrance-delay: 210ms;
+    --entrance-duration: 450ms;
+  }
+
+  /* The call to action arrives after the copy it depends on, not with it. */
+  .entrance-actions {
+    --entrance-delay: 320ms;
+    --entrance-duration: 400ms;
   }
 
   .entrance-decors {
-    --entrance-delay: 380ms;
+    --entrance-delay: 420ms;
     --entrance-duration: 700ms;
   }
 
