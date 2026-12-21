@@ -22,7 +22,11 @@ export default async function Hero() {
             <p>{t("heroSubtitle")}</p>
           </Prose>
           <div className="entrance entrance-actions flex flex-wrap gap-2 pt-2">
-            <ButtonLink href={t("heroResumeHref")} newTab>
+            <ButtonLink
+              href={t("heroResumeHref")}
+              newTab
+              newTabLabel={t("heroResumeNewTab")}
+            >
               {t("heroResumeCta")}
             </ButtonLink>
             <ButtonLink href="/contact" variant="ghost">
