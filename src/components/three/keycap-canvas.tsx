@@ -292,7 +292,6 @@ function Key({
       angularDamping={1}
       friction={0.1}
       colliders={false}
-      canSleep={false}
       ccd
     >
       <RoundCuboidCollider
@@ -465,7 +464,7 @@ export default function KeycapCanvas({ slots }: KeycapCanvasProps) {
       <directionalLight position={[-3, 8, 5]} intensity={2} />
       <directionalLight position={[4, 3, -3]} intensity={0.6} />
       <PageCamera />
-      <Physics gravity={[0, 0, 0]}>
+      <Physics gravity={[0, 0, 0]} numSolverIterations={8}>
         <Cursor />
         <Keys slots={slots} themeVersion={themeVersion} />
       </Physics>
