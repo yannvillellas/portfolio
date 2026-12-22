@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 import { usePathname } from "@/i18n/navigation";
 import { pickKeys } from "@/components/three/keycap-layout";
 
-const DESKTOP_KEYS = 35;
-const MOBILE_KEYS = 14;
+const DESKTOP_KEYS = 28;
+const MOBILE_KEYS = 12;
 
 const KeycapCanvas = dynamic(() => import("@/components/three/keycap-canvas"), {
   ssr: false,
