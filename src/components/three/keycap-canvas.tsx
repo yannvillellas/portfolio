@@ -451,7 +451,7 @@ export default function KeycapCanvas({ slots }: KeycapCanvasProps) {
 
   return (
     <Canvas
-      dpr={[1, 1.5]}
+      dpr={[1, 1.25]}
       gl={{ antialias: true, alpha: true }}
       camera={{ position: [0, 0, 12], fov: 30, near: 0.1, far: 100 }}
       style={{ pointerEvents: "none" }}
