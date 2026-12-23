@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import { routing } from "@/i18n/routing";
 import { OG_SIZE, loadFonts, ogFonts } from "@/lib/og";
 import { FONT_FAMILY } from "@/lib/font";
+import { brand } from "@/lib/brand";
 
 export const size = OG_SIZE;
 export const alt = "Yann Villellas";
@@ -23,8 +24,8 @@ export async function ogCard(title: string, subtitle: string, role: string) {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "72px 80px 64px",
-        backgroundColor: "#f6f6f7",
-        color: "#171717",
+        backgroundColor: brand.paper,
+        color: brand.ink,
         fontFamily: FONT_FAMILY,
       }}
     >
@@ -34,7 +35,7 @@ export async function ogCard(title: string, subtitle: string, role: string) {
           alignItems: "center",
           justifyContent: "space-between",
           fontSize: 24,
-          color: "#6f6f69",
+          color: brand.mute,
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
@@ -43,7 +44,7 @@ export async function ogCard(title: string, subtitle: string, role: string) {
               display: "flex",
               width: 10,
               height: 10,
-              backgroundColor: "#6d4aff",
+              backgroundColor: brand.accent,
             }}
           />
           Yann Villellas
@@ -69,7 +70,7 @@ export async function ogCard(title: string, subtitle: string, role: string) {
             display: "flex",
             fontSize: 32,
             lineHeight: 1.35,
-            color: "#6f6f69",
+            color: brand.mute,
             marginTop: 26,
             maxWidth: 880,
           }}
@@ -84,7 +85,7 @@ export async function ogCard(title: string, subtitle: string, role: string) {
           alignItems: "center",
           justifyContent: "space-between",
           fontSize: 22,
-          color: "#6f6f69",
+          color: brand.mute,
         }}
       >
         <div
@@ -92,7 +93,7 @@ export async function ogCard(title: string, subtitle: string, role: string) {
             display: "flex",
             width: 120,
             height: 4,
-            backgroundColor: "#6d4aff",
+            backgroundColor: brand.accent,
           }}
         />
         <div style={{ display: "flex" }}>yann.app</div>
