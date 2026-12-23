@@ -22,14 +22,14 @@
 
   .mobile-tabbar {
     position: fixed;
-    right: 0.75rem;
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
-    left: 0.75rem;
+    right: var(--tabbar-gap);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + var(--tabbar-gap));
+    left: var(--tabbar-gap);
     z-index: 40;
   }
 
   .mobile-tabbar-surface {
-    height: 3.75rem;
+    height: var(--tabbar-height);
     border: 1px solid var(--color-line);
     border-radius: 1rem;
     background: color-mix(in srgb, var(--color-paper) 86%, transparent);

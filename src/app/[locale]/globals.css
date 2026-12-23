@@ -48,7 +48,11 @@
 }
 
 :root {
-  --tabbar-clearance: calc(env(safe-area-inset-bottom, 0px) + 4.5rem);
+  --tabbar-height: 3.75rem;
+  --tabbar-gap: 0.75rem;
+  --tabbar-clearance: calc(
+    env(safe-area-inset-bottom, 0px) + var(--tabbar-height) + var(--tabbar-gap)
+  );
 }
 
 @media (min-width: 640px) {
