@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080">
 <style>
   :root {
-    --plate: #f6f6f7;
-    --mark: #6d4aff;
+    --plate: #efede8;
+    --mark: #5b21b6;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --plate: #0c0c0b;
-      --mark: #c8f751;
+      --plate: #131211;
+      --mark: #c4b5fd;
     }
   }
 
