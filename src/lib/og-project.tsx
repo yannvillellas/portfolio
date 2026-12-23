@@ -3,6 +3,7 @@ import { ImageResponse } from "next/og";
 import type { Project } from "@/data/projects";
 import { OG_SIZE, loadFonts, ogFonts, screenshotDataUrl } from "./og";
 import { FONT_FAMILY } from "./font";
+import { brand } from "./brand";
 
 export async function projectOgImage(project: Project | undefined) {
   const title = project?.title ?? "Project";
@@ -18,8 +19,8 @@ export async function projectOgImage(project: Project | undefined) {
         height: "100%",
         display: "flex",
         flexDirection: "column",
-        backgroundColor: "#f7f7f4",
-        color: "#171715",
+        backgroundColor: brand.paper,
+        color: brand.ink,
         fontFamily: FONT_FAMILY,
       }}
     >
@@ -43,7 +44,7 @@ export async function projectOgImage(project: Project | undefined) {
         >
           {title}
         </div>
-        <div style={{ display: "flex", fontSize: 24, color: "#6f6f69" }}>
+        <div style={{ display: "flex", fontSize: 24, color: brand.mute }}>
           {tags.slice(0, 3).join(" · ")}
         </div>
       </div>
@@ -55,10 +56,10 @@ export async function projectOgImage(project: Project | undefined) {
               display: "flex",
               width: "100%",
               height: "100%",
-              border: "1px solid #dcdcd4",
+              border: `1px solid ${brand.line}`,
               borderRadius: 12,
               overflow: "hidden",
-              backgroundColor: "#ffffff",
+              backgroundColor: brand.paper,
             }}
           >
             <img
@@ -73,9 +74,9 @@ export async function projectOgImage(project: Project | undefined) {
               display: "flex",
               width: "100%",
               height: "100%",
-              border: "1px solid #dcdcd4",
+              border: `1px solid ${brand.line}`,
               borderRadius: 12,
-              backgroundColor: "#ffffff",
+              backgroundColor: brand.paper,
             }}
           />
         )}
@@ -94,14 +95,14 @@ export async function projectOgImage(project: Project | undefined) {
             display: "flex",
             width: 120,
             height: 4,
-            backgroundColor: "#6d4aff",
+            backgroundColor: brand.accent,
           }}
         />
         <div
           style={{
             display: "flex",
             fontSize: 22,
-            color: "#6f6f69",
+            color: brand.mute,
           }}
         >
           yann.app

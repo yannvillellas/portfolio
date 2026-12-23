@@ -17,6 +17,7 @@ import Footer from "@/components/layout/Footer";
 import Navigation from "@/components/layout/Navigation";
 import { InlineScript } from "@/components/InlineScript";
 import { themeInitScript } from "@/lib/theme";
+import { brandTokensCss } from "@/lib/brand-css";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -58,6 +59,7 @@ export default async function LocaleLayout({
       className={siteFont.variable}
     >
       <head>
+        <style dangerouslySetInnerHTML={{ __html: brandTokensCss }} />
         <InlineScript html={themeInitScript} />
       </head>
       <body className="relative flex min-h-screen flex-col">

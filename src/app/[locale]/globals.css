@@ -3,21 +3,24 @@
 @import "../../styles/navigation.css";
 @import "../../styles/entrance.css";
 
+/* The values live in src/lib/brand.ts and reach these variables through the
+   <style> rendered in the layout. Repaint src/app/icon.svg, favicon.ico and
+   apple-icon.png by hand when a colour changes there. */
 @theme {
-  --color-paper: #efede8;
-  --color-ink: #14120e;
-  --color-mut: #6b665c;
-  --color-line: #d9d5cc;
+  --color-paper: var(--brand-paper);
+  --color-ink: var(--brand-ink);
+  --color-mut: var(--brand-mute);
+  --color-line: var(--brand-line);
+  --color-panel: var(--brand-panel);
+  --color-purple: var(--brand-purple);
+  --color-lilac: var(--brand-lilac);
+  --color-accent: var(--brand-accent);
+  --color-on-accent: var(--brand-on-accent);
+  --color-chrome: var(--brand-chrome);
+  --color-control: var(--brand-control);
+  --color-mut-on-panel: var(--brand-mute-on-panel);
+  --color-signal: var(--brand-signal);
   --about-label: --spacing(50);
-  --color-purple: #5b21b6;
-  --color-lilac: #c4b5fd;
-  --color-accent: var(--color-purple);
-  --color-on-accent: #ffffff;
-  --color-panel: #e5e2db;
-  --color-chrome: #565247;
-  --color-control: #8a8478;
-  --color-mut-on-panel: #625d53;
-  --color-signal: #335d3c;
 }
 
 [data-theme="light"] {
@@ -26,17 +29,6 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-paper: #131211;
-  --color-ink: #edebe6;
-  --color-mut: #9a968e;
-  --color-line: #2e2c29;
-  --color-accent: var(--color-lilac);
-  --color-on-accent: #131211;
-  --color-panel: #1f1d1b;
-  --color-chrome: #b5b1a8;
-  --color-control: #6e6a62;
-  --color-mut-on-panel: #9a968e;
-  --color-signal: #8ab091;
 }
 
 @media (prefers-contrast: more) {
